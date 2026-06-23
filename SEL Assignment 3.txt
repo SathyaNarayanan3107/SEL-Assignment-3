@@ -1,0 +1,35 @@
+Key actions assignment
+
+package autopractice;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.interactions.Actions;
+
+public class KeyBoard_Actions_Assignment {
+
+	public static void main(String[] args) {
+		String url="https://www.tutorialspoint.com/selenium/practice/text-box.php";
+		WebDriver driver=new EdgeDriver();
+		driver.get(url);
+		Actions KeyActions=new Actions(driver);
+		WebElement Name=driver.findElement(By.id("fullname"));
+		WebElement email=driver.findElement(By.id("email"));
+		Name.sendKeys("GOOD MORNING");
+		
+		KeyActions.keyDown(Name,Keys.CONTROL)
+		.sendKeys("a")
+		.sendKeys("c")
+		.keyUp(Name,Keys.CONTROL)
+		.perform();
+		
+		KeyActions.keyDown(email,Keys.CONTROL)
+		.sendKeys("v")
+		.keyUp(email,Keys.CONTROL)
+		.perform();
+	}
+
+}
